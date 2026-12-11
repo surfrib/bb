@@ -1448,3 +1448,16 @@ a { color: inherit; text-decoration: none; }
   .compare-collapse .compare-wrap { padding: 14px 14px 2px; }
   .compare-collapse .compare-table tr:first-child { border-top: none; }
 }
+
+
+/* Product cards are listings, not links, until affiliate programmes are approved:
+   no lift or highlight on hover, which would promise a click that does nothing. */
+article.product-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(200,169,110,.22);
+}
+article.product-card--featured:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}

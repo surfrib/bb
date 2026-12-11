@@ -4,8 +4,8 @@
    Without this there is no way to measure click-through per product, per page
    or per placement -- which makes every layout change unmeasurable guesswork.
 
-   Events fire as amazon_<placement> with the product slug as metadata:
-     amazon_destaque | amazon_grelha | amazon_tabela | amazon_artigo | amazon_sticky
+   Events fire as afiliado_<placement> with the product slug as metadata:
+     afiliado_destaque | afiliado_grelha | afiliado_tabela | afiliado_artigo | afiliado_sticky
 */
 (function () {
   'use strict';
@@ -52,14 +52,14 @@
     return 'outro';
   }
 
-  // Covers the Associates short domain plus the link.amazon and storefront
-  // forms, so a change of link format does not silently stop measurement.
-  var OUTBOUND = 'a[href*="amzn.to"], a[href*="amzn.eu"], a[href*="link.amazon"], a[href*="amazon.es"], a[href*="amazon.pt"]';
+  // Any link marked rel="sponsored" is an affiliate exit, whatever network or
+  // merchant domain it uses (Awin, a direct programme, a future partner).
+  var OUTBOUND = 'a[rel~="sponsored"]';
 
   document.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest(OUTBOUND);
     if (!link) return;
-    window.sa_event('amazon_' + placement(link), {
+    window.sa_event('afiliado_' + placement(link), {
       produto: slug(productName(link)),
       pagina: location.pathname
     });
